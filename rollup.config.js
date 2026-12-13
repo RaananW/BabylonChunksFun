@@ -37,7 +37,21 @@ export default function () {
 }
 
 const ignoreStaticFilename = "IGNORE_FILE";
-const emptyFile = "export default {}";
+const emptyFile = `
+export default {};
+export class WebGPUPerfCounter {}
+export function RegisterEnginesWebGPUExtensionsEngineComputeShader() {}
+export const DefaultSpzLibraryUrl = undefined;
+export function ConvertSpzToSplatAsync() {
+    throw new Error("SPZ support was excluded from this build.");
+}
+export function GetSpzModule() {
+    throw new Error("SPZ support was excluded from this build.");
+}
+export function ParseSpz() {
+    throw new Error("SPZ support was excluded from this build.");
+}
+`;
 
 function ignore(list) {
     return {
